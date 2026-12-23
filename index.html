@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedição Inteligente</title><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><style>body{font:16px system-ui;background:#eef4f1;color:#16332b;margin:0}main{max-width:560px;margin:auto;padding:16px}section{background:white;padding:16px;border-radius:14px;margin:12px 0}button,input,select{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;font:inherit;border:1px solid #aabbb3;border-radius:8px}button{background:#146b48;color:white;border:0}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd}small{color:#52665c}</style><main><h1>Expedição Inteligente</h1><small>V4.0 • expedição por canal</small><section><input id="operador" placeholder="Nome do operador"><label>Tipo de envio<select id="shipping"><option value="">Selecione o tipo de envio</option><option>Flex</option><option>Entrega rápida</option><option>Envio normal</option></select></label><label>Canal do lote<select id="batch"><option value="">Selecione o canal</option><option>Mercado Livre</option><option>Shopee</option><option>TikTok Shop</option><option>Magalu</option><option>Site</option><option>Pedido DUDA</option><option>SMART AMARAL</option><option>Fornecedor Brasclean</option><option>MULTISHOP MARK</option><option>ETIQUETAS DN</option><option>ETIQUETAS CCM</option><option>Amazon</option></select></label><p id="activeStatus" style="font-weight:bold;background:#e1f1e8;padding:12px;border-radius:8px">Nenhum canal selecionado</p><small id="readMode">Selecione o canal para definir o tipo de leitura.</small><button id="start">Abrir câmera</button><button id="stop">Fechar câmera</button><div id="reader"></div><div id="ocrPanel" hidden><small>Se as barras não forem lidas, centralize apenas o número TBR impresso, bem de perto.</small><button id="ocrRead" type="button" disabled>Ler número TBR pela câmera</button><button id="ocrCancel" type="button" hidden>Cancelar leitura de texto</button></div><input id="manual" placeholder="Código manual"><button id="read">Analisar código</button><p id="msg" role="status">Aguardando leitura</p></section><section><h2>Relatório</h2><label>Período<select id="period"><option value="day">Hoje</option><option value="month">Este mês</option><option value="all">Todos</option></select></label><h2 id="total">0 pacotes</h2><table><thead><tr><th>Canal / Tipo de envio</th><th>Pacotes</th></tr></thead><tbody id="rows"></tbody></table><button id="export">Exportar CSV</button><button id="syncNow" type="button">Sincronizar agora</button><small><span id="syncStatus" role="status">Sincronização não configurada</span></small></section><section><details><summary>Configuração da sincronização</summary><input id="syncToken" type="password" autocomplete="off" placeholder="Token de integração"><button id="syncSave">Salvar conexão neste aparelho</button></details></section></main><script>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedição Inteligente</title><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><style>body{font:16px system-ui;background:#eef4f1;color:#16332b;margin:0}main{max-width:560px;margin:auto;padding:16px}section{background:white;padding:16px;border-radius:14px;margin:12px 0}button,input,select{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;font:inherit;border:1px solid #aabbb3;border-radius:8px}button{background:#146b48;color:white;border:0}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd}small{color:#52665c}</style><main><h1>Expedição Inteligente</h1><small>V4.1 • expedição por canal</small><section><input id="operador" placeholder="Nome do operador"><label>Tipo de envio<select id="shipping"><option value="">Selecione o tipo de envio</option><option>Flex</option><option>Entrega rápida</option><option>Envio normal</option></select></label><label>Canal do lote<select id="batch"><option value="">Selecione o canal</option><option>Mercado Livre</option><option>Shopee</option><option>TikTok Shop</option><option>Magalu</option><option>Site</option><option>Pedido DUDA</option><option>SMART AMARAL</option><option>Fornecedor Brasclean</option><option>MULTISHOP MARK</option><option>ETIQUETAS DN</option><option>ETIQUETAS CCM</option><option>Amazon</option></select></label><p id="activeStatus" style="font-weight:bold;background:#e1f1e8;padding:12px;border-radius:8px">Nenhum canal selecionado</p><small id="readMode">Selecione o canal para definir o tipo de leitura.</small><button id="start">Abrir câmera</button><button id="stop">Fechar câmera</button><div id="reader"></div><div id="ocrPanel" hidden><small id="ocrStatus" role="status">A câmera lê o TBR automaticamente. Aproxime e centralize o número impresso abaixo das barras.</small></div><div id="manualPanel"><input id="manual" placeholder="Código manual"><button id="read">Analisar código</button></div><p id="msg" role="status">Aguardando leitura</p></section><section><h2>Relatório</h2><label>Período<select id="period"><option value="day">Hoje</option><option value="month">Este mês</option><option value="all">Todos</option></select></label><h2 id="total">0 pacotes</h2><table><thead><tr><th>Canal / Tipo de envio</th><th>Pacotes</th></tr></thead><tbody id="rows"></tbody></table><button id="export">Exportar CSV</button><button id="syncNow" type="button">Sincronizar agora</button><small><span id="syncStatus" role="status">Sincronização não configurada</span></small></section><section><details><summary>Configuração da sincronização</summary><input id="syncToken" type="password" autocomplete="off" placeholder="Token de integração"><button id="syncSave">Salvar conexão neste aparelho</button></details></section></main><script>
 'use strict';
 const $=id=>document.getElementById(id), channels=["Mercado Livre","Shopee","TikTok Shop","Magalu","Site","Pedido DUDA","SMART AMARAL","Fornecedor Brasclean","MULTISHOP MARK","ETIQUETAS DN","ETIQUETAS CCM","Amazon"];
-let records=JSON.parse(localStorage.getItem('exp_records_v2')||'[]'), scanner=null, cameraMode=null, busy=false, ocrBusy=false, ocrReview=false, ocrWorker=null, ocrScript=null, last='', lastAt=0, audio;
+let records=JSON.parse(localStorage.getItem('exp_records_v2')||'[]'), scanner=null, cameraMode=null, busy=false, ocrBusy=false, ocrWorker=null, ocrScript=null, ocrTimer=null, ocrCandidate=null, lastBarcodeAt=0, barcodeEpoch=0, ocrRetryAt=0, last='', lastAt=0, audio;
 function say(s){$('msg').textContent=s}
 const tones={success:[[1100,.16]],pending:[[700,.14],[700,.14]],duplicate:[[480,.1],[480,.1],[480,.1]],error:[[220,.5]]};
 function wav(pattern){const rate=22050, samples=[];for(const [hz,d] of pattern){for(let i=0;i<Math.floor(rate*d);i++){let env=Math.min(1,i/150,(rate*d-i)/250);samples.push(Math.round(22000*env*Math.sin(2*Math.PI*hz*i/rate)))}for(let i=0;i<rate*.075;i++)samples.push(0)}let b=new ArrayBuffer(44+samples.length*2),v=new DataView(b);const str=(p,t)=>{for(let i=0;i<t.length;i++)v.setUint8(p+i,t.charCodeAt(i))};str(0,'RIFF');v.setUint32(4,b.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,samples.length*2,true);samples.forEach((n,i)=>v.setInt16(44+i*2,n,true));return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
@@ -13,14 +13,13 @@ document.addEventListener('pointerdown',()=>{void unlockAudio()},{passive:true})
 function modeFor(batch){return batch==='Amazon'?'barcode':'qr'}
 function updateMode(){
  const batch=$('batch').value;
- $('manual').placeholder=batch==='Amazon'?'Digite o código TBR da etiqueta':'Código manual';
- $('read').textContent=batch==='Amazon'?'Registrar código TBR':'Analisar código';
- $('ocrPanel').hidden=batch!=='Amazon';updateOcrButton();
+ $('manualPanel').hidden=batch==='Amazon';
+ $('ocrPanel').hidden=batch!=='Amazon';
  $('activeStatus').textContent=batch?'Bipando: '+batch:'Nenhum canal selecionado';
- $('readMode').textContent=!batch?'Selecione o canal para definir o tipo de leitura.':batch==='Amazon'?'Leia o código de barras acima do identificador TBR. Outros códigos da Amazon serão ignorados.':'Leitura exclusiva de QR Code.';
+ $('readMode').textContent=!batch?'Selecione o canal para definir o tipo de leitura.':batch==='Amazon'?'Leitura automática das barras ou do TBR impresso. Não é necessário digitar.':'Leitura exclusiva de QR Code.';
 }
 $('batch').onchange=async()=>{
- last='';if(ocrReview){$('manual').value='';ocrReview=false}updateMode();
+ last='';$('manual').value='';ocrCandidate=null;updateMode();
  const batch=$('batch').value;
  if(scanner&&(!batch||cameraMode!==modeFor(batch))){
   if(await stopCamera()&&batch)await startCamera();
@@ -53,8 +52,9 @@ function scan(raw,source='QR Code'){
  if(/^\d{44}$/.test(raw.replace(/\s/g,''))){say('Nota fiscal ignorada. Bipe '+(batch==='Amazon'?'o código de barras':'o QR Code')+' de envio.');sound('error');return}
  let p;
  if(batch==='Amazon'){
+  if(source==='Manual'){say('Na Amazon, utilize a leitura automática da câmera.');return}
   const tracking=amazonTracking(raw);
-  if(!tracking){say('Código ignorado. Na Amazon, leia ou digite o identificador TBR abaixo das barras.');sound('error');return}
+  if(!tracking){say('Código ignorado. Centralize o TBR da etiqueta de envio.');sound('error');return}
   p={key:'RAW:'+tracking,channel:'Amazon',tracking,aliases:[raw,tracking]};
  }else p=identify(raw,batch);
  if(p.channel&&p.channel!==batch){say('Etiqueta de '+p.channel+' — lote de '+batch+'. Troque o canal para registrar.');sound('error');return}
@@ -63,9 +63,8 @@ function scan(raw,source='QR Code'){
  try{localStorage.setItem('exp_records_v2',JSON.stringify(next));records=next}catch(e){say('Não foi possível salvar neste aparelho');sound('error');return}
  say('✓ Registrado: '+batch+' • '+shipping+(p.tracking?' • '+p.tracking:''));sound('success');render();void syncRecords();
 }
-$('read').onclick=async()=>{await unlockAudio();if(!$('manual').value.trim()){say('Informe um código');sound('error');return}scan($('manual').value,'Manual');$('manual').value='';ocrReview=false;updateOcrButton()};
-function updateOcrButton(){$('ocrRead').disabled=!scanner||cameraMode!=='barcode'||busy||ocrBusy||ocrReview;$('ocrCancel').hidden=!ocrReview}
-function setCameraBusy(value){busy=value;$('batch').disabled=value;$('start').disabled=value;$('stop').disabled=value;updateOcrButton()}
+$('read').onclick=async()=>{await unlockAudio();if($('batch').value==='Amazon')return;if(!$('manual').value.trim()){say('Informe um código');sound('error');return}scan($('manual').value,'Manual');$('manual').value=''};
+function setCameraBusy(value){busy=value;$('batch').disabled=value;$('start').disabled=value;$('stop').disabled=value}
 function loadOcr(){
  if(window.Tesseract)return Promise.resolve(window.Tesseract);
  if(!ocrScript)ocrScript=new Promise((resolve,reject)=>{
@@ -99,36 +98,64 @@ function processedTbr(frame,angle=0,threshold=null){
 function ocrTbrCandidates(text){
  const candidates=new Set();
  for(const line of String(text||'').toUpperCase().split(/\r?\n/)){
-  const m=line.match(/^\s*([T71])\s*B\s*R(?:[ \t]*\d){9,15}\s*$/);
-  if(m){const code=amazonTracking(line.trim().replace(/^[T71]/,'T'));if(code)candidates.add(code)}
+  // Never correct or invent digits or a mistaken prefix for automatic registration.
+  if(/^\s*T\s*B\s*R(?:[ \t]*\d){9}\s*$/.test(line)){
+   const code=amazonTracking(line);if(code)candidates.add(code);
+  }
  }
  return [...candidates];
 }
-async function readPrintedTbr(){
- if(ocrBusy||ocrReview||busy||!scanner||cameraMode!=='barcode'||$('batch').value!=='Amazon')return;
- const instance=scanner,video=$('reader').querySelector('video');
- if(!video||!video.videoWidth){say('Aguarde a câmera abrir.');return}
- ocrBusy=true;updateOcrButton();
- const active=()=>scanner===instance&&$('batch').value==='Amazon'&&cameraMode==='barcode';
+function amazonActive(instance){return !!instance&&scanner===instance&&cameraMode==='barcode'&&$('batch').value==='Amazon'&&!busy}
+function scheduleOcr(instance,delay=700){
+ clearTimeout(ocrTimer);if(amazonActive(instance))ocrTimer=setTimeout(()=>void readPrintedTbr(instance),delay);
+}
+function stopOcr(){clearTimeout(ocrTimer);ocrTimer=null;ocrCandidate=null;barcodeEpoch++}
+async function readPrintedTbr(instance){
+ if(!amazonActive(instance))return;
+ if(ocrBusy||Date.now()-lastBarcodeAt<2500||Date.now()<ocrRetryAt){scheduleOcr(instance,900);return}
+ const video=$('reader').querySelector('video');
+ if(!video||!video.videoWidth){scheduleOcr(instance,900);return}
+ ocrBusy=true;
+ let frameEpoch=barcodeEpoch;
  try{
+  if(!ocrWorker)$('ocrStatus').textContent='Preparando leitura automática do texto…';
+  const worker=await getOcrWorker();
+  if(!amazonActive(instance)||barcodeEpoch!==frameEpoch)return;
+  // Capture a new physical frame on every pass; do not count variants of one frame as separate readings.
   const frame=captureTbrFrame(video);
-  say('Lendo número impresso… Na primeira vez pode demorar.');
-  const worker=await getOcrWorker();if(!active())return;
   const hits=new Map();
   for(const [angle,threshold] of [[0,null],[-4,125],[4,125]]){
-   const img=processedTbr(frame,angle,threshold);
-   const {data}=await worker.recognize(img);if(!active())return;
-   for(const code of ocrTbrCandidates(data.text)){const entry=hits.get(code)||{count:0,confidence:0};entry.count++;entry.confidence=Math.max(entry.confidence,Number(data.confidence)||0);hits.set(code,entry)}
-   if(hits.size===1&&[...hits.values()][0].count>=2)break;
+   const {data}=await worker.recognize(processedTbr(frame,angle,threshold));
+   if(!amazonActive(instance)||barcodeEpoch!==frameEpoch)return;
+   const candidates=ocrTbrCandidates(data.text);
+   for(const code of candidates)hits.set(code,Math.max(hits.get(code)||0,Number(data.confidence)||0));
+   // A clear, exact candidate needs no further variants; low-confidence text is checked against the alternatives.
+   if(hits.size===1&&[...hits.values()][0]>=85)break;
   }
-  if(!active())return;
-  if(!hits.size){say('Não consegui ler o TBR impresso. Aproxime o número e tente novamente, ou digite manualmente.');sound('error');return}
-  const [code]=[...hits.entries()].sort((a,b)=>b[1].count-a[1].count||b[1].confidence-a[1].confidence)[0];
-  ocrReview=true;$('manual').value=code;say('TBR identificado: '+code+' • Confira os dígitos e toque em Registrar código TBR.');sound('pending');
- }catch(e){if(ocrWorker){try{await ocrWorker.terminate()}catch(_){}ocrWorker=null}if(active()){say('Não foi possível ler o texto: '+e.message+'. Digite o TBR ou tente novamente.');sound('error')}}
- finally{ocrBusy=false;updateOcrButton()}
+  if(!amazonActive(instance)||barcodeEpoch!==frameEpoch)return;
+  if(hits.size!==1){
+   ocrCandidate=null;
+   $('ocrStatus').textContent=hits.size?'Leitura divergente. Aproxime e mantenha o TBR estável.':'Aguardando TBR impresso. Centralize somente o número.';
+   return;
+  }
+  const [code,confidence]=[...hits.entries()][0],now=Date.now();
+  if(!ocrCandidate||ocrCandidate.code!==code||now-ocrCandidate.at>20000){
+   ocrCandidate={code,count:1,allClear:confidence>=85,at:now};
+  }else{
+   ocrCandidate.count++;ocrCandidate.allClear=ocrCandidate.allClear&&confidence>=85;ocrCandidate.at=now;
+  }
+  const required=ocrCandidate.allClear?2:3;
+  if(ocrCandidate.count>=required){
+   ocrCandidate=null;
+   $('ocrStatus').textContent='TBR reconhecido automaticamente: '+code;
+   lastBarcodeAt=now;scan(code,'Texto da câmera');
+  }else $('ocrStatus').textContent='Conferindo automaticamente o TBR. Mantenha a etiqueta parada.';
+ }catch(e){
+  ocrCandidate=null;ocrRetryAt=Date.now()+30000;
+  if(ocrWorker){try{await ocrWorker.terminate()}catch(_){}ocrWorker=null}
+  if(amazonActive(instance))$('ocrStatus').textContent='Leitura de texto indisponível. A leitura das barras continua ativa; tentando novamente.';
+ }finally{ocrBusy=false;if(amazonActive(instance))scheduleOcr(instance,800)}
 }
-$('ocrRead').onclick=readPrintedTbr;$('ocrCancel').onclick=()=>{ocrReview=false;$('manual').value='';updateOcrButton();say('Leitura de texto cancelada. Câmera pronta.')};
 function cameraFormats(mode){
  const f=Html5QrcodeSupportedFormats;
  // Amazon accepts linear shipping-label barcodes only, never a QR Code.
@@ -145,20 +172,21 @@ async function startCamera(){
   scanner=instance;cameraMode=mode;
   const qrbox=(w,h)=>mode==='barcode'?{width:Math.floor(Math.min(w*.94,480)),height:Math.floor(Math.min(h*.7,160))}:{width:Math.floor(Math.min(w*.9,320)),height:Math.floor(Math.min(h*.85,280))};
   await instance.start({facingMode:'environment'},{fps:10,qrbox},raw=>{
-   if(scanner!==instance||busy||ocrBusy||ocrReview||!$('batch').value||modeFor($('batch').value)!==mode)return;
+   if(scanner!==instance||busy||!$('batch').value||modeFor($('batch').value)!==mode)return;
+   if(mode==='barcode'){if(!amazonTracking(raw))return;lastBarcodeAt=Date.now();barcodeEpoch++;ocrCandidate=null;$('ocrStatus').textContent='TBR reconhecido pelas barras.'}
    scan(raw,mode==='barcode'?'Código de barras':'QR Code');
   },()=>{});
   say('Câmera ativa • '+(mode==='barcode'?'código de barras TBR':'QR Code'));void unlockAudio();
  }catch(e){if(instance){try{instance.clear()}catch(_){}}
   scanner=null;cameraMode=null;say('Erro de câmera: '+e);sound('error');
- }finally{setCameraBusy(false)}
+ }finally{setCameraBusy(false);if(amazonActive(instance)){lastBarcodeAt=0;ocrRetryAt=0;ocrCandidate=null;scheduleOcr(instance,1200)}}
 }
 async function stopCamera(){
  if(!scanner||busy)return false;
- setCameraBusy(true);
+ setCameraBusy(true);stopOcr();
  try{await scanner.stop();try{scanner.clear()}catch(_){}scanner=null;cameraMode=null;say('Câmera fechada');return true}
  catch(e){say('Não foi possível fechar a câmera. Tente novamente.');sound('error');return false}
- finally{setCameraBusy(false)}
+ finally{setCameraBusy(false);if(amazonActive(scanner))scheduleOcr(scanner,900)}
 }
 $('start').onclick=startCamera;$('stop').onclick=stopCamera;
 const day=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d));
